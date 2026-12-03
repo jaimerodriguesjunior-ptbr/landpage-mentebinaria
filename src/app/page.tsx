@@ -3,6 +3,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import marketTreeStyles from "@/components/market-tree.module.css";
 import { MarketTree } from "@/components/market-tree";
+import { BusinessStreet } from "@/components/business-street";
+import { OpenAppsPartners } from "@/components/open-apps-partners";
+import { ContactFinale } from "@/components/contact-finale";
 import { MatrixCursor } from "@/components/matrix-cursor";
 import { motion } from "framer-motion";
 import { 
@@ -15,6 +18,7 @@ import {
 import { otherProducts } from "@/content/landing-data";
 
 export default function HubPage() {
+  const showSpecialistSoftware = false;
   const [selectedBusiness, setSelectedBusiness] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -24,6 +28,16 @@ export default function HubPage() {
   };
 
   useEffect(() => {
+    const revealElements = Array.from(document.querySelectorAll<HTMLElement>(".scroll-reveal"));
+    const revealInView = () => {
+      const thresholdY = window.innerHeight * 0.96;
+      for (const element of revealElements) {
+        if (element.getBoundingClientRect().top < thresholdY) {
+          element.classList.add("is-visible");
+        }
+      }
+    };
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -31,9 +45,25 @@ export default function HubPage() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".scroll-reveal").forEach((element) => observer.observe(element));
-    return () => observer.disconnect();
+    }, { threshold: 0.08 });
+
+    revealElements.forEach((element) => observer.observe(element));
+    revealInView();
+
+    const handlePageShow = () => {
+      revealInView();
+      document.querySelectorAll<HTMLVideoElement>("video[autoplay]").forEach((video) => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
+      });
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("pageshow", handlePageShow);
+    };
   }, []);
 
   return (
@@ -42,10 +72,17 @@ export default function HubPage() {
 
       <header className="header-nav">
         <div className="nav-container">
-          <img src="/mentebinaria.png" alt="Mente Binária" className="company-logo" />
+          <a href="#inicio" aria-label="Voltar ao início" onClick={() => setMobileMenuOpen(false)}>
+            <img src="/mentebinaria.png" alt="Mente Binária" className="company-logo" />
+          </a>
           <nav className={`main-nav ${mobileMenuOpen ? "is-open" : ""}`}>
-            <a href="#solucoes" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Ecossistema</a>
+            <a href="#inicio" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Início</a>
+            {showSpecialistSoftware && (
+              <a href="#solucoes" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Ecossistema</a>
+            )}
+            <a href="#rua-sistemas" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Sistemas</a>
             <a href="#mapa-nichos" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Nichos</a>
+            <a href="#apps-parcerias" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Apps &amp; Parcerias</a>
             <a href="#dna" className="nav-link" onClick={() => setMobileMenuOpen(false)}>O DNA</a>
             <a href="#contato" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Contato</a>
           </nav>
@@ -56,55 +93,36 @@ export default function HubPage() {
         </div>
       </header>
 
-      <section className="hero-section">
+      <section id="inicio" className="hero-section">
         <div className="hero-glow background-blob-1" />
         <div className="hero-glow background-blob-2" />
         
         <div className="hero-content">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="hero-badge"
-          >
+          <div className="hero-badge">
             <Zap size={16} className="badge-icon" />
             <span>Inteligência em Software</span>
-          </motion.div>
+          </div>
           
-          <motion.h1 
-            className="hero-title"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-          >
+          <h1 className="hero-title">
             <span className="title-line">A inteligência que seu</span><br/>
             <span className="title-line">negócio precisa para</span><br/>
             <span className="title-line text-gradient">evoluir.</span>
-          </motion.h1>
+          </h1>
           
-          <motion.p 
-            className="hero-subtitle"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <p className="hero-subtitle">
             A <strong>Mente Binária</strong> acredita que sistema bom é sistema <span className="emphasis-word">simples</span>. 
             Nós resolvemos a complexidade nos bastidores para que você tenha o <span className="emphasis-word">controle total</span> na palma da mão.
-          </motion.p>
+          </p>
         </div>
 
         {/* Floating Video Mockup (Brain) */}
-        <motion.div 
-          className="hero-visual"
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.3 }}
-        >
+        <div className="hero-visual">
           <div className="glass-mockup">
             <video autoPlay loop muted playsInline className="mockup-video">
               <source src="/mentebinaria.mp4" type="video/mp4" />
             </video>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       <section className="showcase-section showcase-before" aria-labelledby="showcase-title">
@@ -127,6 +145,7 @@ export default function HubPage() {
         </div>
       </section>
 
+      {showSpecialistSoftware && (
       <section id="solucoes" className="features-section scroll-reveal">
         <div className="section-header">
            <span className="section-badge">Ecossistema</span>
@@ -214,6 +233,9 @@ export default function HubPage() {
           </div>
         </div>
       </section>
+      )}
+
+      <BusinessStreet onSelect={setSelectedBusiness} />
 
       <section id="mapa-nichos" className="market-map-section" aria-labelledby="market-map-title">
         <div className="market-map-card">
@@ -244,6 +266,8 @@ export default function HubPage() {
         </div>
       </section>
 
+      <OpenAppsPartners />
+
       <section id="dna" className="philosophy-section scroll-reveal">
         <div className="philosophy-content">
           <div className="philosophy-visual">
@@ -263,22 +287,7 @@ export default function HubPage() {
         </div>
       </section>
 
-      <section id="contato" className="contact-section scroll-reveal">
-        <div className="contact-card">
-          <div className="contact-content">
-            <h2>Vamos conversar?</h2>
-            <p>Descubra como a Mente Binária pode escalar o seu faturamento com tecnologia.</p>
-            <a 
-              href="https://wa.me/5544999261487"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary-large"
-            >
-               Falar com um especialista
-            </a>
-          </div>
-        </div>
-      </section>
+      <ContactFinale />
 
       {selectedBusiness && (
         <div className="business-modal-backdrop" role="presentation" onClick={() => setSelectedBusiness(null)}>
@@ -294,6 +303,17 @@ export default function HubPage() {
                   <a className="business-modal-cta" href="https://wa.me/5544999261487" target="_blank" rel="noopener noreferrer">Agendar apresentação <ArrowRight size={18} /></a>
                   <a className="business-modal-secondary" href="/mbrepair">Ver página do MB Repair <ArrowRight size={18} /></a>
                 </div>
+              </>
+            ) : selectedBusiness === "Ótica" ? (
+              <>
+                <p>O <strong className="modal-highlight">MB Ótica</strong> está nos ajustes finais! Estamos concluindo a página de apresentação do sistema completo para óticas (receitas, laboratório e vendas).</p>
+                <p>Quer conhecer em primeira mão?</p>
+                <a className="business-modal-cta" href="https://wa.me/5544999261487" target="_blank" rel="noopener noreferrer">Agendar demonstração <ArrowRight size={18} /></a>
+              </>
+            ) : selectedBusiness === "Seu negócio" ? (
+              <>
+                <p>Vamos construir o sistema ideal para o seu negócio! Desenhamos o fluxo do programa sob medida para a sua operação, <strong className="modal-highlight">sem custo adicional</strong>.</p>
+                <a className="business-modal-cta" href="https://wa.me/5544999261487" target="_blank" rel="noopener noreferrer">Quero construir o meu <ArrowRight size={18} /></a>
               </>
             ) : (
               <>

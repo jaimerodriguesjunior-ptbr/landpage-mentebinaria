@@ -1,0 +1,173 @@
+.contactFinale {
+  position: relative;
+  width: 100%;
+  max-width: 1080px;
+  margin: 4.5rem auto 2.5rem;
+  padding: 2rem 2rem 1.5rem;
+  z-index: 10;
+}
+
+.contactCard {
+  position: relative;
+  padding: 3.5rem 2.5rem 2.75rem;
+  border-radius: 28px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(242, 106, 33, 0.12), transparent 55%),
+    linear-gradient(160deg, rgba(28, 20, 41, 0.94), rgba(14, 10, 22, 0.98));
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  overflow: hidden;
+}
+
+.brandRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.52rem;
+  margin-bottom: 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 179, 71, 0.28);
+  background: rgba(255, 179, 71, 0.08);
+  color: var(--brand-alt);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brandMark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contactHeader h2 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display), Impact, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--text-main);
+}
+
+.contactHeader p {
+  margin: 0 auto 2.25rem;
+  max-width: 48ch;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  text-align: left;
+}
+
+.channelCard {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 224, 186, 0.14);
+  background: rgba(18, 13, 28, 0.85);
+  color: var(--text-main);
+  text-decoration: none;
+  transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.channelCard:hover,
+.channelCard:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 179, 71, 0.6);
+  background: rgba(34, 23, 49, 0.95);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(242, 106, 33, 0.16);
+  outline: none;
+}
+
+.channelIcon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 179, 71, 0.3);
+  background: rgba(255, 179, 71, 0.1);
+  color: var(--brand);
+}
+
+.channelIcon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.channelText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.channelText strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.channelText small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.channelArrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--brand);
+  transition: transform 0.22s ease;
+}
+
+.channelCard:hover .channelArrow,
+.channelCard:focus-visible .channelArrow {
+  transform: translate(2px, -2px);
+}
+
+.colophon {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(255, 224, 186, 0.1);
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.colophon p {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .contactFinale {
+    margin: 3rem auto 1.5rem;
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  .contactCard {
+    padding: 2.35rem 1.25rem 2rem;
+    border-radius: 22px;
+  }
+}

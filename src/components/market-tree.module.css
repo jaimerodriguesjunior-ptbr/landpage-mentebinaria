@@ -8,7 +8,19 @@
   fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-linecap: round;
   filter: drop-shadow(0 0 5px rgba(242,106,33,.55));
 }
-.market-tree-wires circle { fill: var(--brand-alt); stroke: none; }
+.market-tree-wires path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 480ms ease;
+  transition-delay: calc(var(--branch-index, 0) * 55ms);
+}
+.market-tree-wires circle {
+  fill: var(--brand-alt);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  transition-delay: calc(var(--branch-index, 0) * 55ms + 180ms);
+}
 .market-group {
   position: absolute; top: 9px; left: 90px; right: 12px; z-index: 2;
   display: flex; align-items: center; gap: .65rem; width: fit-content; max-width: calc(100% - 102px);
@@ -16,12 +28,23 @@
   border-radius: 999px; color: var(--brand-alt); font-size: .9rem; font-weight: 800;
   background: linear-gradient(155deg, #573521, #291a21 70%);
   box-shadow: 0 5px 0 #1b1016, 0 12px 24px rgba(0,0,0,.4), 0 0 25px rgba(242,106,33,.14), inset 0 1px 0 rgba(255,224,186,.25);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 380ms ease, transform 380ms cubic-bezier(.22, 1, .36, 1);
 }
 .market-root-icon { color: var(--brand); font-size: 1.1rem; }
 .market-branch-node {
   position: absolute; left: 90px; right: 12px; height: 64px; z-index: 2;
   display: flex; align-items: center; transform-origin: left center; transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateX(-14px) rotateX(20deg);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--branch-index, 0) * 55ms + 120ms);
 }
+.market-tree.is-revealed .market-tree-wires path { stroke-dashoffset: 0; }
+.market-tree.is-revealed .market-tree-wires circle { opacity: 1; }
+.market-tree.is-revealed .market-group { opacity: 1; transform: translateY(0); }
+.market-tree.is-revealed .market-branch-node { opacity: 1; transform: none; }
 .market-business {
   position: relative; display: flex; align-items: center; gap: .65rem; width: 100%; min-height: 42px;
   padding: .65rem 1rem; border: 1px solid rgba(255,224,186,.18); border-radius: 12px;
@@ -43,7 +66,15 @@
   .market-map-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .market-tree-wires path,
+  .market-tree-wires circle,
+  .market-group,
+  .market-branch-node,
   .market-business { transition: none; }
+  .market-tree-wires path { stroke-dashoffset: 0; }
+  .market-tree-wires circle,
+  .market-group,
+  .market-branch-node { opacity: 1; transform: none; }
   .market-business:hover, .market-business:focus-visible { transform: none; }
 }
 

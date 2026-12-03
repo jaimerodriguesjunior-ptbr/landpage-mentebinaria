@@ -54,11 +54,13 @@ a {
 }
 
 .hero-section { order: 1; }
-.features-section { order: 3; }
-.market-map-section { order: 2; }
-.philosophy-section { order: 4; }
-.contact-section { order: 5; }
-.footer-bar { order: 6; }
+.street-showcase-section { order: 2; }
+.market-map-section { order: 3; }
+.features-section { order: 4; }
+.open-partners-section { order: 5; }
+.philosophy-section { order: 6; }
+.contact-section { order: 7; }
+.footer-bar { order: 8; }
 
 .matrix-cursor {
   position: fixed;
@@ -138,8 +140,10 @@ a {
 
 @media (max-width: 700px) {
   .hero-section,
+  .street-showcase-section,
   .features-section,
   .market-map-section,
+  .open-partners-section,
   .showcase-section,
   .contact-section,
   .screenshots-section,
@@ -172,6 +176,28 @@ a {
   right: -10%;
 }
 
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -184,6 +210,7 @@ a {
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
+  animation: heroFadeUp 0.55s cubic-bezier(.22, 1, .36, 1) backwards;
 }
 
 .hero-badge .badge-icon {
@@ -199,6 +226,7 @@ a {
   letter-spacing: 0.02em;
   margin: 0 0 1.5rem;
   perspective: 600px;
+  animation: heroFadeUp 0.6s cubic-bezier(.22, 1, .36, 1) 0.08s backwards;
 }
 
 .title-line {
@@ -228,6 +256,7 @@ a {
   line-height: 1.6;
   margin-bottom: 2.5rem;
   max-width: 500px;
+  animation: heroFadeUp 0.6s cubic-bezier(.22, 1, .36, 1) 0.16s backwards;
 }
 
 .emphasis-word {
@@ -299,6 +328,16 @@ a {
 
 .hero-visual {
   perspective: 1000px;
+  animation: heroFadeIn 0.8s cubic-bezier(.22, 1, .36, 1) 0.2s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-title,
+  .hero-subtitle,
+  .hero-visual {
+    animation: none;
+  }
 }
 
 /* Glass mockup container for the auto eletrica showcase */
